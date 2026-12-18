@@ -2491,7 +2491,11 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
 
     private static void PopulateCategoryMenu(ContextMenuStrip menu, string category)
     {
+        // 打开时重建条目；旧条目此时不在使用中，先释放再清空，避免累积
+        ToolStripItem[] oldItems = new ToolStripItem[menu.Items.Count];
+        menu.Items.CopyTo(oldItems, 0);
         menu.Items.Clear();
+        foreach (ToolStripItem oldItem in oldItems) oldItem.Dispose();
         bool light = TaskbarIsLight();
         Color bg = light ? Color.White : Color.FromArgb(36,39,44);
         Color text = light ? Color.FromArgb(28,30,34) : Color.FromArgb(242,243,245);
@@ -3431,10 +3435,18 @@ internal class DarkCombo : Control
         base.OnClick(e);
     }
 
+    // 当前下拉菜单。关闭后不立即 Dispose：WinForms 在 Closed 之后还要
+    // 继续处理菜单项 Click，立刻释放会抛 ObjectDisposedException 并
+    // 打断选择生效（语言下拉点选无反应就是这个原因）。菜单保留到
+    // 下次打开或控件释放时再 Dispose，每个下拉最多留一份，不会累积。
+    private ContextMenuStrip openMenu;
+
     private void OpenMenu()
     {
         if (Items.Count == 0 || !Enabled) return;
+        if (openMenu != null) { openMenu.Dispose(); openMenu = null; }
         ContextMenuStrip menu = new ContextMenuStrip();
+        openMenu = menu;
         menu.BackColor = MenuColor;
         menu.ForeColor = ForeColor;
         menu.ShowCheckMargin = true;
@@ -3446,11 +3458,27 @@ internal class DarkCombo : Control
             item.BackColor = MenuColor;
             item.ForeColor = ForeColor;
             item.Checked = i == selectedIndex;
-            item.Click += delegate { SelectedIndex = index; };
+            item.Click += delegate
+            {
+                // 先关菜单，再延后一拍应用选择：选择处理可能关闭并重开
+                // 设置窗口（语言/主题），不能在菜单 Click 处理中途做。
+                menu.Close();
+                if (!IsDisposed && IsHandleCreated)
+                    BeginInvoke(new MethodInvoker(delegate
+                    {
+                        if (!IsDisposed) SelectedIndex = index;
+                    }));
+                else if (!IsDisposed) SelectedIndex = index;
+            };
             menu.Items.Add(item);
         }
-        menu.Closed += delegate { menu.Dispose(); };
         menu.Show(this, new Point(0, Height + 2));
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && openMenu != null) { openMenu.Dispose(); openMenu = null; }
+        base.Dispose(disposing);
     }
 
     protected override void OnKeyDown(KeyEventArgs e)
@@ -3530,7 +3558,7 @@ internal class SettingsForm : Form
         StartPosition = FormStartPosition.CenterScreen; BackColor = bg; ForeColor = fg;
         Shown += delegate { try { int backdrop=3; DwmSetWindowAttribute(Handle,38,ref backdrop,sizeof(int)); int corners=2; DwmSetWindowAttribute(Handle,33,ref corners,sizeof(int)); } catch { } };
         Deactivate+=delegate{if(capturingDeviceHotkey){capturingDeviceHotkey=false;Program.EndDeviceHotkeyCapture();UpdateDeviceHotkeyControls();}};
-        FormClosed+=delegate{if(capturingDeviceHotkey){capturingDeviceHotkey=false;Program.EndDeviceHotkeyCapture();}if(instance==this)instance=null;if(deviceToolTip!=null)deviceToolTip.Dispose();};
+        FormClosed+=delegate{if(capturingDeviceHotkey){capturingDeviceHotkey=false;Program.EndDeviceHotkeyCapture();}if(instance==this)instance=null;if(deviceToolTip!=null){deviceToolTip.Dispose();deviceToolTip=null;}};
         Font = new Font("Microsoft YaHei UI", 9f); KeyPreview = true; KeyDown += OnCaptureKeyDown;
         Panel header = new Panel { Dock=DockStyle.Top, Height=62, BackColor=bg };
         Label title = new Label { Text=I18n.T("常规"), Font=new Font("Microsoft YaHei UI",16,FontStyle.Bold), ForeColor=fg, AutoSize=true, Left=28, Top=16 };
@@ -3573,7 +3601,7 @@ internal class SettingsForm : Form
         radarModeButton.Click+=delegate{radarMode=true;LayoutDevicePage();};tableModeButton.Click+=delegate{radarMode=false;LayoutDevicePage();};
         deviceRadar.CategorySelected+=delegate{radarMode=false;LayoutDevicePage();for(int i=0;i<categoryKeys.Length;i++)if(categoryKeys[i]==deviceRadar.SelectedCategory){categoryCombo.SelectedIndex=i;break;}};
         enableDeviceButton.Click+=delegate{ChangeSelectedDevice(true);};disableDeviceButton.Click+=delegate{ChangeSelectedDevice(false);};
-        deviceList.SelectedIndexChanged+=delegate{UpdateDeviceActionButtons();DeviceCandidate selected=SelectedDevice();deviceToolTip.SetToolTip(deviceList,selected==null?"":selected.Name+"  ·  "+I18n.T(selected.Category)+"  ·  "+(selected.Protected?I18n.T("受保护"):selected.Code==0?I18n.T("已启用"):selected.Code==22?I18n.T("已禁用"):String.Format(I18n.T("状态 {0}"),selected.Code)));};
+        deviceList.SelectedIndexChanged+=delegate{UpdateDeviceActionButtons();DeviceCandidate selected=SelectedDevice();if(deviceToolTip!=null)deviceToolTip.SetToolTip(deviceList,selected==null?"":selected.Name+"  ·  "+I18n.T(selected.Category)+"  ·  "+(selected.Protected?I18n.T("受保护"):selected.Code==0?I18n.T("已启用"):selected.Code==22?I18n.T("已禁用"):String.Format(I18n.T("状态 {0}"),selected.Code)));};
         pageDevices.SizeChanged+=delegate{LayoutDevicePage();};
 
         Panel general=PlainSection(page,286);
@@ -3668,7 +3696,7 @@ internal class SettingsForm : Form
     private Color ActiveNavColor(){int r=(accent.R*25+bg.R*75)/100,g=(accent.G*25+bg.G*75)/100,b=(accent.B*25+bg.B*75)/100;return Color.FromArgb(r,g,b);}
     private Button NavButton(string text,int top,bool selected){Button b=new Button{Text=text,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(20,0,0,0),Left=12,Top=top,Width=196,Height=42,FlatStyle=FlatStyle.Flat,BackColor=selected?ActiveNavColor():Color.Transparent,ForeColor=fg,Font=new Font("Microsoft YaHei UI",9.5f,selected?FontStyle.Bold:FontStyle.Regular),Cursor=Cursors.Hand};b.FlatAppearance.BorderSize=0;b.Paint+=delegate(object s,PaintEventArgs e){if(b.BackColor==ActiveNavColor())using(SolidBrush brush=new SolidBrush(accent))e.Graphics.FillRectangle(brush,0,8,3,b.Height-16);};return b;}
     private FlowLayoutPanel NewPage(){return new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(24,18,24,26),BackColor=bg,Visible=false};}
-    private void ShowPage(FlowLayoutPanel selected,Label title,Button active,Panel sidebar){pageGeneral.Visible=false;pageDevices.Visible=false;pageAppearance.Visible=false;pageTray.Visible=false;pageAbout.Visible=false;currentPage=selected;selected.Visible=true;selected.BringToFront();title.Text=active.Text.Substring(active.Text.LastIndexOf("  ")+2).Trim();foreach(Control c in sidebar.Controls)if(c is Button){Button b=(Button)c;bool on=b==active;b.BackColor=on?ActiveNavColor():sidebar.BackColor;b.ForeColor=fg;Font oldFont=b.Font;b.Font=new Font(Font.FontFamily,9.5f,on?FontStyle.Bold:FontStyle.Regular);if(oldFont!=null)oldFont.Dispose();b.Invalidate();}}
+    private void ShowPage(FlowLayoutPanel selected,Label title,Button active,Panel sidebar){pageGeneral.Visible=false;pageDevices.Visible=false;pageAppearance.Visible=false;pageTray.Visible=false;pageAbout.Visible=false;currentPage=selected;selected.Visible=true;selected.BringToFront();title.Text=active.Text.Substring(active.Text.LastIndexOf("  ")+2).Trim();foreach(Control c in sidebar.Controls)if(c is Button){Button b=(Button)c;bool on=b==active;b.BackColor=on?ActiveNavColor():sidebar.BackColor;b.ForeColor=fg;Font oldFont=b.Font;b.Font=new Font(Font.FontFamily,9.5f,on?FontStyle.Bold:FontStyle.Regular);if(oldFont!=null&&oldFont!=Font)oldFont.Dispose();b.Invalidate();}}
     private int LanguageIndex(string code){switch(code){case "zh-CN":return 1;case "zh-TW":return 2;case "en":return 3;case "ja":return 4;case "ko":return 5;case "es":return 6;case "fr":return 7;case "de":return 8;default:return 0;}}
     private string LanguageCode(int index){switch(index){case 1:return "zh-CN";case 2:return "zh-TW";case 3:return "en";case 4:return "ja";case 5:return "ko";case 6:return "es";case 7:return "fr";case 8:return "de";default:return "system";}}
     private DeviceCandidate SelectedDevice(){if(deviceList.SelectedIndex<0||deviceList.SelectedIndex>=candidates.Count)return null;return candidates[deviceList.SelectedIndex];}
