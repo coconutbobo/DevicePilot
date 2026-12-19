@@ -234,6 +234,10 @@ internal static class I18n
             { "已设为目标触控板。", "已設為目標觸控板。" },
             { "快捷键注册失败，可能与其它程序冲突。", "快速鍵註冊失敗，可能與其他程式衝突。" },
             { "权限模式（仅触控板）", "權限模式（僅觸控板）" },
+            { "选择托盘图标", "選擇系統匣圖示" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "勾選要在系統匣顯示的裝置圖示（可複選，稍後也可在設定中調整）：" },
+            { "确定并安装", "確定並安裝" },
+            { "保持当前配置", "保留目前設定" },
         };
     private static readonly Dictionary<string,string> En =
         new Dictionary<string,string> {
@@ -384,6 +388,10 @@ internal static class I18n
             { "已设为目标触控板。", "Set as the target touchpad." },
             { "快捷键注册失败，可能与其它程序冲突。", "Hotkey registration failed; it may conflict with another app." },
             { "权限模式（仅触控板）", "Permission mode (touchpad only)" },
+            { "选择托盘图标", "Choose Tray Icons" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "Select device icons to show in the system tray (you can change this later in Settings):" },
+            { "确定并安装", "Install" },
+            { "保持当前配置", "Keep current" },
         };
     private static readonly Dictionary<string,string> Ja =
         new Dictionary<string,string> {
@@ -534,6 +542,10 @@ internal static class I18n
             { "已设为目标触控板。", "対象タッチパッドに設定しました。" },
             { "快捷键注册失败，可能与其它程序冲突。", "ホットキーの登録に失敗しました。他のアプリと競合している可能性があります。" },
             { "权限模式（仅触控板）", "権限モード（タッチパッドのみ）" },
+            { "选择托盘图标", "トレイアイコンを選択" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中調整）：", "システムトレイに表示するデバイスアイコンを選択してください（後で設定から変更できます）：" },
+            { "确定并安装", "確定してインストール" },
+            { "保持当前配置", "現在の設定を保持" },
         };
     private static readonly Dictionary<string,string> Ko =
         new Dictionary<string,string> {
@@ -684,6 +696,10 @@ internal static class I18n
             { "已设为目标触控板。", "대상 터치패드로 설정했습니다." },
             { "快捷键注册失败，可能与其它程序冲突。", "단축키 등록에 실패했습니다. 다른 앱과 충돌할 수 있습니다." },
             { "权限模式（仅触控板）", "권한 모드(터치패드만)" },
+            { "选择托盘图标", "트레이 아이콘 선택" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "시스템 트레이에 표시할 장치 아이콘을 선택하세요(나중에 설정에서 변경 가능):" },
+            { "确定并安装", "확인 및 설치" },
+            { "保持当前配置", "현재 설정 유지" },
         };
     private static readonly Dictionary<string,string> Es =
         new Dictionary<string,string> {
@@ -834,6 +850,10 @@ internal static class I18n
             { "已设为目标触控板。", "Establecido como panel táctil objetivo." },
             { "快捷键注册失败，可能与其它程序冲突。", "No se pudo registrar el atajo; puede entrar en conflicto con otra aplicación." },
             { "权限模式（仅触控板）", "Modo de permisos (solo panel táctil)" },
+            { "选择托盘图标", "Elegir iconos de bandeja" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "Seleccione los iconos de dispositivo para la bandeja del sistema (puede cambiarlo luego en Ajustes):" },
+            { "确定并安装", "Instalar" },
+            { "保持当前配置", "Mantener actual" },
         };
     private static readonly Dictionary<string,string> Fr =
         new Dictionary<string,string> {
@@ -984,6 +1004,10 @@ internal static class I18n
             { "已设为目标触控板。", "Défini comme pavé tactile cible." },
             { "快捷键注册失败，可能与其它程序冲突。", "Échec de l'enregistrement du raccourci ; conflit possible avec une autre application." },
             { "权限模式（仅触控板）", "Mode d'autorisation (pavé tactile uniquement)" },
+            { "选择托盘图标", "Choisir les icônes de notification" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "Sélectionnez les icônes d'appareil à afficher dans la zone de notification (modifiable dans Paramètres) :" },
+            { "确定并安装", "Installer" },
+            { "保持当前配置", "Conserver l'actuel" },
         };
     private static readonly Dictionary<string,string> De =
         new Dictionary<string,string> {
@@ -1134,6 +1158,10 @@ internal static class I18n
             { "已设为目标触控板。", "Als Ziel-Touchpad festgelegt." },
             { "快捷键注册失败，可能与其它程序冲突。", "Hotkey-Registrierung fehlgeschlagen; möglicherweise Konflikt mit einer anderen App." },
             { "权限模式（仅触控板）", "Berechtigungsmodus (nur Touchpad)" },
+            { "选择托盘图标", "Tray-Symbole auswählen" },
+            { "勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）：", "Wählen Sie die Gerätesymbole für den Infobereich aus (später in den Einstellungen änderbar):" },
+            { "确定并安装", "Installieren" },
+            { "保持当前配置", "Aktuelle behalten" },
         };
 }
 
@@ -1373,13 +1401,14 @@ internal static class Program
             if (mode == "--do-disable") return DoSetState(false);
             if (mode == "--device-enable" || mode == "--device-disable")
                 return SetPnpDeviceState(args.Length > 1 ? args[1] : "", mode == "--device-enable");
+            if (mode == "--silent") return RunTray(false);
             if (mode.Length > 0)
             {
                 ConsoleWrite("未知参数：" + mode);
                 CliHelp();
                 return 2;
             }
-            return RunTray();
+            return RunTray(true);
         }
         catch (Exception ex)
         {
@@ -1945,7 +1974,8 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
     private static int CliHelp()
     {
         ConsoleWrite("TouchpadTray 触控板快捷开关工具");
-        ConsoleWrite("  (无参数)     启动托盘图标");
+        ConsoleWrite("  (无参数)     启动托盘并打开设置窗口");
+        ConsoleWrite("  --silent     后台静默启动托盘（开机自启使用）");
         ConsoleWrite("  --toggle     切换触控板");
         ConsoleWrite("  --enable     开启触控板（恢复入口）");
         ConsoleWrite("  --disable    关闭触控板");
@@ -1973,15 +2003,56 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
             @"Software\Microsoft\Windows\CurrentVersion\Run"))
         {
             if (key == null) return;
-            if (enabled) key.SetValue(RunKeyName, "\"" + ExePath + "\"");
+            if (enabled) key.SetValue(RunKeyName, "\"" + ExePath + "\" --silent");
             else key.DeleteValue(RunKeyName, false);
         }
         Log("开机自启已" + (enabled ? "开启" : "关闭"));
     }
 
+    private static void EnsureSilentAutostartCommand()
+    {
+        try
+        {
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\Run", true))
+            {
+                if (key == null) return;
+                string current = Convert.ToString(key.GetValue(RunKeyName));
+                if (String.IsNullOrEmpty(current)) return;
+                string trimmed = current.Trim();
+                string quotedExe = "\"" + ExePath + "\"";
+                if (String.Equals(trimmed, quotedExe, StringComparison.OrdinalIgnoreCase)
+                    || String.Equals(trimmed, ExePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    key.SetValue(RunKeyName, quotedExe + " --silent");
+                    Log("已更新开机自启参数为后台静默启动（--silent）");
+                }
+            }
+        }
+        catch { }
+    }
+
     private static int Install()
     {
         KillOldTrayProcesses();
+        try
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+        }
+        catch { }
+        using (InstallTrayForm dialog = new InstallTrayForm())
+        {
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                Config.ShowTrayIcon = dialog.SelectedTouchpad;
+                Config.ShowMouseTrayIcon = dialog.SelectedMouse;
+                Config.ShowMicrophoneTrayIcon = dialog.SelectedMicrophone;
+                Config.ShowSpeakerTrayIcon = dialog.SelectedSpeaker;
+                Config.ShowCameraTrayIcon = dialog.SelectedCamera;
+                Config.Save();
+            }
+        }
         SetAutostart(true);
         RemoveOldStartupShortcut();
         int taskResult;
@@ -1989,13 +2060,14 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
         else if (IsAdmin()) taskResult = InstallTasks();
         else taskResult = RelaunchElevated("--install-task");
         Log("安装完成，计划任务结果=" + taskResult);
-        Process.Start(ExePath);
         if (taskResult == 0)
             MessageBox.Show(I18n.T("安装成功"),
                 I18n.T("触控板开关"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         else
             MessageBox.Show(I18n.T("托盘图标已启动，但计划任务没注册上（UAC 被取消？）。\r\n在计划任务模式下切换会报错；请重新运行安装并在 UAC 点“是”，或在设置里改成每次弹 UAC 模式。"),
                 I18n.T("触控板开关"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        // 安装完成后打开一次设置窗口，之后每次开机由 --silent 静默启动
+        Process.Start(ExePath);
         return taskResult;
     }
 
@@ -2213,16 +2285,17 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
         } catch { return false; }
     }
 
-    private static int RunTray()
+    private static int RunTray(bool showSettings)
     {
         bool createdNew;
         using (Mutex mutex = new Mutex(true, "DellG15TouchpadTrayExe", out createdNew))
         {
             if (!createdNew)
             {
-                SignalExistingInstance();
+                if (showSettings) SignalExistingInstance();
                 return 0;
             }
+            EnsureSilentAutostartCommand();
             // 监听第二实例的“打开设置”信号
             Thread signalThread = new Thread(delegate()
             {
@@ -2274,9 +2347,8 @@ error = I18n.T("检测到多个可能的触控板设备，无法确定目标，�
             string touchpadError;
             ResolveDevice(out touchpadError);
             RefreshDeviceHotkeys();
-            // Always expose the main window at launch. The tray icon is an optional shortcut,
-            // never the only way to reach settings.
-            SettingsForm.ShowSingleton();
+            // 开机自启走 --silent 后台静默启动；手动双击或刚安装完则弹出设置窗口
+            if (showSettings) SettingsForm.ShowSingleton();
 
             System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
             timer.Interval = 4000;
@@ -3496,6 +3568,164 @@ internal class DarkCombo : Control
     }
 }
 
+internal struct ThemePalette
+{
+    public bool Dark;
+    public Color Bg, Card, Fg, Muted, Accent, Field;
+
+    public static ThemePalette Resolve()
+    {
+        bool dark = Program.Config.Theme == "dark"
+            || (Program.Config.Theme != "light" && Program.TaskbarIsLight() == false);
+        ThemePalette p = new ThemePalette
+        {
+            Dark = dark,
+            Bg = dark ? Color.FromArgb(28, 30, 33) : Color.FromArgb(242, 243, 245),
+            Card = dark ? Color.FromArgb(44, 46, 50) : Color.White,
+            Fg = dark ? Color.FromArgb(245, 245, 247) : Color.FromArgb(25, 25, 27),
+            Muted = dark ? Color.FromArgb(160, 162, 168) : Color.FromArgb(110, 112, 117),
+            Accent = Program.SystemAccentColor(),
+            Field = dark ? Color.FromArgb(18, 19, 22) : Color.FromArgb(245, 245, 247)
+        };
+        if (Program.Config.AccentMode == "custom")
+        {
+            try { p.Accent = ColorTranslator.FromHtml(Program.Config.AccentHex); } catch { }
+        }
+        return p;
+    }
+}
+
+internal class InstallTrayForm : Form
+{
+    public bool SelectedTouchpad { get; private set; }
+    public bool SelectedMouse { get; private set; }
+    public bool SelectedMicrophone { get; private set; }
+    public bool SelectedSpeaker { get; private set; }
+    public bool SelectedCamera { get; private set; }
+
+    public InstallTrayForm()
+    {
+        ThemePalette theme = ThemePalette.Resolve();
+        Text = "DevicePilot";
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        MaximizeBox = false;
+        MinimizeBox = false;
+        StartPosition = FormStartPosition.CenterScreen;
+        ClientSize = new Size(440, 392);
+        BackColor = theme.Bg;
+        ForeColor = theme.Fg;
+        Font = new Font("Microsoft YaHei UI", 9f);
+        Shown += delegate { SettingsForm.ApplyWindowFrame(Handle); };
+
+        Label heading = new Label
+        {
+            Text = I18n.T("选择托盘图标"),
+            Font = new Font("Microsoft YaHei UI", 13f, FontStyle.Bold),
+            ForeColor = theme.Fg,
+            AutoSize = true,
+            Left = 24,
+            Top = 20
+        };
+        Controls.Add(heading);
+
+        Label subtitle = new Label
+        {
+            Text = I18n.T("勾选要在系统托盘显示的设备图标（可多选，稍后也可在设置中调整）："),
+            Font = new Font("Microsoft YaHei UI", 8.5f),
+            ForeColor = theme.Muted,
+            Location = new Point(24, 52),
+            Size = new Size(392, 36)
+        };
+        Controls.Add(subtitle);
+
+        string[] keys = new string[] { "触控板", "鼠标", "麦克风", "扬声器", "摄像头" };
+        bool[] defaults = new bool[]
+        {
+            Program.Config.ShowTrayIcon,
+            Program.Config.ShowMouseTrayIcon,
+            Program.Config.ShowMicrophoneTrayIcon,
+            Program.Config.ShowSpeakerTrayIcon,
+            Program.Config.ShowCameraTrayIcon
+        };
+        ToggleSwitch[] switches = new ToggleSwitch[keys.Length];
+        for (int i = 0; i < keys.Length; i++)
+        {
+            int y = 100 + i * 42;
+            ToggleSwitch toggle = new ToggleSwitch
+            {
+                Left = 370,
+                Top = y + 1,
+                Width = 46,
+                Height = 26,
+                Checked = defaults[i],
+                AccentColor = theme.Accent,
+                OffColor = theme.Muted
+            };
+            Label label = new Label
+            {
+                Text = I18n.T(keys[i]),
+                Font = new Font("Microsoft YaHei UI", 9.5f),
+                ForeColor = theme.Fg,
+                BackColor = Color.Transparent,
+                AutoSize = true,
+                Location = new Point(24, y + 3),
+                Cursor = Cursors.Hand
+            };
+            label.Click += delegate { toggle.Checked = !toggle.Checked; };
+            Controls.Add(label);
+            Controls.Add(toggle);
+            switches[i] = toggle;
+        }
+
+        Panel divider = new Panel
+        {
+            Left = 24,
+            Top = 316,
+            Width = 392,
+            Height = 1,
+            BackColor = Color.FromArgb((theme.Bg.R + theme.Fg.R) / 2, (theme.Bg.G + theme.Fg.G) / 2, (theme.Bg.B + theme.Fg.B) / 2)
+        };
+        Controls.Add(divider);
+
+        Button skipBtn = new Button
+        {
+            Text = I18n.T("保持当前配置"),
+            FlatStyle = FlatStyle.Flat,
+            FlatAppearance = { BorderSize = 0 },
+            BackColor = theme.Field,
+            ForeColor = theme.Fg,
+            Font = new Font("Microsoft YaHei UI", 9f),
+            Cursor = Cursors.Hand,
+            Bounds = new Rectangle(146, 334, 134, 36),
+            DialogResult = DialogResult.Cancel
+        };
+        Button okBtn = new Button
+        {
+            Text = I18n.T("确定并安装"),
+            FlatStyle = FlatStyle.Flat,
+            FlatAppearance = { BorderSize = 0 },
+            BackColor = theme.Accent,
+            ForeColor = Color.White,
+            Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Bold),
+            Cursor = Cursors.Hand,
+            Bounds = new Rectangle(292, 334, 124, 36),
+            DialogResult = DialogResult.OK
+        };
+        okBtn.Click += delegate
+        {
+            SelectedTouchpad = switches[0].Checked;
+            SelectedMouse = switches[1].Checked;
+            SelectedMicrophone = switches[2].Checked;
+            SelectedSpeaker = switches[3].Checked;
+            SelectedCamera = switches[4].Checked;
+        };
+        Controls.Add(skipBtn);
+        Controls.Add(okBtn);
+        AcceptButton = okBtn;
+        CancelButton = skipBtn;
+    }
+}
+
 internal class SettingsForm : Form
 {
     [DllImport("dwmapi.dll")]
@@ -3541,22 +3771,28 @@ internal class SettingsForm : Form
         else { instance.RefreshState(); instance.WindowState = FormWindowState.Normal; instance.Activate(); }
     }
     public static void RefreshIfOpen() { if (instance != null && !instance.IsDisposed) instance.RefreshState(); }
+    public static void ApplyWindowFrame(IntPtr handle)
+    {
+        try
+        {
+            int backdrop = 3;
+            DwmSetWindowAttribute(handle, 38, ref backdrop, sizeof(int));
+            int corners = 2;
+            DwmSetWindowAttribute(handle, 33, ref corners, sizeof(int));
+        }
+        catch { }
+    }
     private SettingsForm()
     {
-        bool dark = Program.Config.Theme == "dark" || (Program.Config.Theme != "light" && Program.TaskbarIsLight() == false);
-        bg = dark ? Color.FromArgb(28,30,33) : Color.FromArgb(242,243,245);
-        card = dark ? Color.FromArgb(44,46,50) : Color.White;
-        fg = dark ? Color.FromArgb(245,245,247) : Color.FromArgb(25,25,27);
-        muted = dark ? Color.FromArgb(160,162,168) : Color.FromArgb(110,112,117);
-        accent = Program.SystemAccentColor();
-        if (Program.Config.AccentMode=="custom") { try { accent = ColorTranslator.FromHtml(Program.Config.AccentHex); } catch { } }
-        field = dark ? Color.FromArgb(18,19,22) : Color.FromArgb(245,245,247);
+        ThemePalette palette = ThemePalette.Resolve();
+        bool dark = palette.Dark;
+        bg = palette.Bg; card = palette.Card; fg = palette.Fg; muted = palette.Muted; accent = palette.Accent; field = palette.Field;
         Text = "DevicePilot"; FormBorderStyle=FormBorderStyle.Sizable;MaximizeBox=true;MinimizeBox=true;
         Rectangle work=Screen.PrimaryScreen.WorkingArea;
         Size=new Size(Math.Min(1141,work.Width),Math.Min(900,work.Height));
         MinimumSize=new Size(Math.Min(900,work.Width),Math.Min(640,work.Height));
         StartPosition = FormStartPosition.CenterScreen; BackColor = bg; ForeColor = fg;
-        Shown += delegate { try { int backdrop=3; DwmSetWindowAttribute(Handle,38,ref backdrop,sizeof(int)); int corners=2; DwmSetWindowAttribute(Handle,33,ref corners,sizeof(int)); } catch { } };
+        Shown += delegate { ApplyWindowFrame(Handle); };
         Deactivate+=delegate{if(capturingDeviceHotkey){capturingDeviceHotkey=false;Program.EndDeviceHotkeyCapture();UpdateDeviceHotkeyControls();}};
         FormClosed+=delegate{if(capturingDeviceHotkey){capturingDeviceHotkey=false;Program.EndDeviceHotkeyCapture();}if(instance==this)instance=null;if(deviceToolTip!=null){deviceToolTip.Dispose();deviceToolTip=null;}};
         Font = new Font("Microsoft YaHei UI", 9f); KeyPreview = true; KeyDown += OnCaptureKeyDown;
