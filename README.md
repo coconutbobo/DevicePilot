@@ -55,7 +55,8 @@ Windows 设备开关与快捷键管理工具。托盘图标 + 全局快捷键，
 ### 命令行
 
 ```text
-DevicePilot.exe              启动托盘图标
+DevicePilot.exe              启动托盘图标并打开设置窗口
+DevicePilot.exe --silent     后台静默启动托盘（开机自启使用）
 DevicePilot.exe --toggle     切换触控板
 DevicePilot.exe --enable     开启触控板（恢复入口）
 DevicePilot.exe --disable    关闭触控板
@@ -83,7 +84,8 @@ DevicePilot.exe --uninstall  卸载
 
 1. 下载本仓库文件到任意文件夹
 2. 双击 `Install-Exe.cmd`：用 Windows 自带编译器把 `TouchpadTray.cs`
-   编译成 `DevicePilot.exe`，注册开机自启和计划任务，并启动托盘图标
+   编译成 `DevicePilot.exe`，弹窗选择要显示的托盘图标，注册开机自启和计划任务，
+   并启动托盘图标与设置窗口
 3. 中间弹一次 UAC，点“是”即可（之后切换免弹）
 
 卸载：双击 `Uninstall-Exe.cmd`。
